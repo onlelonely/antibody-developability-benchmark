@@ -1,0 +1,112 @@
+seed: 42
+outer_folds: 5
+bootstrap:
+  resamples: 2000
+esm_embedding_dimension: 1280
+esm_checkpoint: facebook/esm2_t33_650M_UR50D
+assays:
+- Titer
+- Purity
+- SEC %Monomer
+- SMAC
+- HIC
+- HAC
+- PR_CHO
+- PR_Ova
+- AC-SINS_pH6.0
+- AC-SINS_pH7.4
+- Tonset
+- Tm1
+- Tm2
+datasets:
+  v2_group_disjoint:
+    split_contract: v2_group_disjoint
+    grouped_table: data/processed/merged_antibodies_grouped_v2.csv
+    feature_manifest: data/processed/feature_manifest_v2.csv
+    physicochemical_tap_table: data/processed/merged_physicochemical_v2.parquet
+    esm2_vh: data/processed/merged_esm2_vh_v2.npy
+    esm2_vl: data/processed/merged_esm2_vl_v2.npy
+    id_column: antibody_id
+    group_column: cv_group_id
+    fold_column: cv_fold_v2
+  gdpa1_official:
+    split_contract: gdpa1_official
+    raw_table: data/raw/GDPa1_v1.2_20250814.csv
+    physicochemical_table: data/processed/gdpa1_physicochemical.parquet
+    tap_table: data/processed/gdpa1_tap_features.parquet
+    esm2_vh: data/processed/gdpa1_esm2_vh.npy
+    esm2_vl: data/processed/gdpa1_esm2_vl.npy
+    id_column: antibody_id
+    fold_column: hierarchical_cluster_fold
+    source_label: GDPa1_v1.2
+    group_prefix: gdpa1_official
+feature_sets:
+  physicochemical:
+    blocks:
+    - physicochemical
+  esm2_pca25:
+    blocks:
+    - esm2_vh
+    - esm2_vl
+    pca_components: 25
+  physicochemical_esm2:
+    blocks:
+    - physicochemical
+    - esm2_vh
+    - esm2_vl
+  physicochemical_esm2_tap:
+    blocks:
+    - physicochemical
+    - esm2_vh
+    - esm2_vl
+    - tap
+models:
+  dummy:
+    strategy: mean
+    feature_set: mean_only
+  ridge:
+    alpha: 1.0
+  xgboost:
+    required_version: 3.2.0
+    params:
+      objective: reg:squarederror
+      eval_metric: rmse
+      tree_method: hist
+      device: cpu
+      n_jobs: 1
+      random_state: 42
+      seed: 42
+      n_estimators: 200
+      max_depth: 6
+      learning_rate: 0.1
+      booster: gbtree
+      callbacks: null
+      early_stopping_rounds: null
+      enable_categorical: false
+      feature_types: null
+      feature_weights: null
+      grow_policy: depthwise
+      max_bin: 256
+      max_delta_step: 0
+      max_leaves: 0
+      subsample: 1.0
+      colsample_bytree: 1.0
+      colsample_bylevel: 1.0
+      colsample_bynode: 1.0
+      scale_pos_weight: 1.0
+      reg_alpha: 0.0
+      reg_lambda: 1.0
+      min_child_weight: 1.0
+      gamma: 0.0
+      base_score: 0.5
+      importance_type: gain
+      missing: .nan
+      monotone_constraints: null
+      interaction_constraints: null
+      max_cat_to_onehot: 4
+      max_cat_threshold: 64
+      multi_strategy: one_output_per_tree
+      sampling_method: uniform
+      num_parallel_tree: 1
+      verbosity: 0
+      validate_parameters: true

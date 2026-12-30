@@ -1,0 +1,25 @@
+population,assay,rank_pass,error_pass
+full,AC-SINS_pH6.0,True,False
+full,AC-SINS_pH7.4,False,False
+full,HAC,True,False
+full,HIC,True,False
+full,PR_CHO,False,False
+full,PR_Ova,True,False
+full,SEC %Monomer,False,False
+full,SMAC,True,False
+full,Titer,False,True
+full,Tm1,False,False
+full,Tm2,False,False
+full,Tonset,False,False
+unlinked,AC-SINS_pH6.0,False,False
+unlinked,AC-SINS_pH7.4,False,False
+unlinked,HAC,True,False
+unlinked,HIC,True,True
+unlinked,PR_CHO,False,False
+unlinked,PR_Ova,False,False
+unlinked,SEC %Monomer,False,False
+unlinked,SMAC,True,False
+unlinked,Titer,False,True
+unlinked,Tm1,False,False
+unlinked,Tm2,False,True
+unlinked,Tonset,False,False
